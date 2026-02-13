@@ -48,22 +48,10 @@ function playChime() {
   }
 }
 
-function TypeSpeech({ text, onDone }) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (i < text.length) {
-      const t = setTimeout(() => setI(i + 1), 30 + Math.random() * 40)
-      return () => clearTimeout(t)
-    }
-    onDone && onDone()
-  }, [i])
-  return <div className="speech">{text.slice(0, i)}</div>
-}
+// speech removed per request
 
 export default function App() {
   const [accepted, setAccepted] = useState(false)
-  const [showSpeech, setShowSpeech] = useState(false)
-  const [doneSpeech, setDoneSpeech] = useState(false)
   const noRef = useRef(null)
   const buttonsRef = useRef(null)
 
@@ -106,7 +94,6 @@ export default function App() {
 
   function handleYes() {
     setAccepted(true)
-    setShowSpeech(true)
     playChime()
     spawnHearts(90)
     showBurst()
@@ -118,7 +105,7 @@ export default function App() {
       <main className="card">
         <div className="emoji">💌</div>
         <h1>Will you be my Valentine?</h1>
-        <p className="sub">I promise extra smiles, playlists and coffee dates.</p>
+        <p className="sub">I promise extra smiles, playlists, tea dates and long rides for rest of our lives.</p>
 
         <div className="buttons" ref={buttonsRef}>
           <button className="btn yes" onClick={handleYes} disabled={accepted}>
@@ -145,18 +132,7 @@ export default function App() {
           </button>
         </div>
 
-        {showSpeech && (
-          <div className="speech-wrap">
-            {!doneSpeech ? (
-              <TypeSpeech
-                text={"Aww, you said YES! I can't wait to make today special with you. Let's celebrate together."}
-                onDone={() => setDoneSpeech(true)}
-              />
-            ) : (
-              <div className="speech done">You're the best — let's celebrate! 🎉</div>
-            )}
-          </div>
-        )}
+        {/* speech removed */}
       </main>
     </div>
   )
